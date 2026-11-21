@@ -71,12 +71,17 @@ int main(int argc, char* argv[])
 		Bowling_Frame* t = players[i];
 
 		while (t != NULL)
-		{
-			cout << "Frame " << t->frame_num() << ": " << endl
-			     << " Score 1: " << t->score1() << endl
-			     << " Score 2: " << t->score2() << endl;
-			t = t->next_frame();
-		}
+			{
+				cout << "Frame " << t->frame_num() << ": " << endl
+				     << " Score 1: " << t->score1() << endl
+				     << " Score 2: " << t->score2() << endl;
+				if (t->frame_num() == 10 && (t->strike() || t->spare()))
+				{
+					cout << " Bonus Score: "
+					     << (t->frame_score() - t->score1() - t->score2()) << endl;
+				}
+				t = t->next_frame();
+			}
 
 		cout << "Total Game Score for player " << (i + 1) << ": "
 		     << current_game_total(players[i]) << endl;
